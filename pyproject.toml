@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "slidegen-mcp"
+version = "0.1.0"
+description = "Cross-platform, pure-OOXML PowerPoint MCP server with real font-metrics QA, semantic slide builders, atomic saves, and pluggable visual rendering."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Sujin S" }]
+keywords = ["mcp", "powerpoint", "pptx", "ooxml", "presentations", "ai-agents", "slides"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Office Suites",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "pydantic>=2.7.0",
+    "python-pptx>=1.0.2",
+    "lxml>=5.2.0",
+    "Pillow>=10.3.0",
+    "fonttools>=4.51.0",
+]
+
+[project.optional-dependencies]
+svg = ["cairosvg>=2.7.1"]
+render = ["pymupdf>=1.24.0"]
+native-mac = ["appscript>=1.4.0; sys_platform == 'darwin'"]
+native-win = ["pywin32>=306; sys_platform == 'win32'"]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+]
+all = [
+    "slidegen-mcp[render,native-mac,native-win,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/sujinskrn/slidegen-mcp"
+Repository = "https://github.com/sujinskrn/slidegen-mcp"
+Issues = "https://github.com/sujinskrn/slidegen-mcp/issues"
+
+[project.scripts]
+slidegen-mcp = "slidegen_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/slidegen_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
