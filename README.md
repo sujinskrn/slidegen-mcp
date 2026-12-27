@@ -14,14 +14,17 @@ A cross-platform, **pure-OOXML** PowerPoint MCP server with real font-metrics QA
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A["MCP Client<br/>(Claude · Cursor · VS Code · Antigravity)"] -->|"ppt_describe / ppt_run / ppt_run_steps"| B["ToolCatalog<br/>(73 Tools · Catalog / Full Mode)"]
-    B --> C["Builders & OOXML<br/>(Semantic · Charts · Effects · Comments)"]
-    C <--> D["In-Memory Deck Store<br/>(Per-Deck Locks · Undo/Redo)"]
-    C --> E["QA & Auto-Fix<br/>(fontTools Metrics · Contrast · Overlap)"]
-    D --> F["Atomic Writer<br/>(ZIP/OOXML Check · fsync · os.replace)"]
-    D --> G["Pluggable Renderers<br/>(Win COM → Mac AE → LibreOffice → SVG)"]
+```text
+MCP Client (Claude · Cursor · VS Code · Antigravity)
+    │  ppt_describe / ppt_run / ppt_run_steps
+    ▼
+ToolCatalog (73 Tools · Catalog / Full Mode)
+    ▼
+Builders & OOXML (Semantic · Charts · Effects · Comments)
+    ├── In-Memory Deck Store (Per-Deck Locks · Undo/Redo)
+    ├── QA & Auto-Fix (fontTools Metrics · Contrast · Overlap)
+    ├── Atomic Writer (ZIP/OOXML Check · fsync · os.replace)
+    └── Pluggable Renderers (Win COM → Mac AE → LibreOffice → SVG)
 ```
 
 ---
@@ -203,10 +206,10 @@ uv run pytest -v
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and pull request guidelines.
+See [CONTRIBUTING.md](https://github.com/sujinskrn/slidegen-mcp/blob/main/CONTRIBUTING.md) for development setup and pull request guidelines.
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](https://github.com/sujinskrn/slidegen-mcp/blob/main/LICENSE).

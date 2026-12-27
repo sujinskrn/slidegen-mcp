@@ -1,19 +1,19 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
 name = "slidegen-mcp"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Cross-platform, pure-OOXML PowerPoint MCP server with real font-metrics QA, semantic slide builders, atomic saves, and pluggable visual rendering."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Sujin S" }]
 keywords = ["mcp", "powerpoint", "pptx", "ooxml", "presentations", "ai-agents", "slides"]
 classifiers = [
     "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: MacOS",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
@@ -42,7 +42,7 @@ dev = [
     "ruff>=0.4.0",
 ]
 all = [
-    "slidegen-mcp[render,native-mac,native-win,dev]",
+    "slidegen-mcp[svg,render,native-mac,native-win]",
 ]
 
 [project.urls]
@@ -52,6 +52,9 @@ Issues = "https://github.com/sujinskrn/slidegen-mcp/issues"
 
 [project.scripts]
 slidegen-mcp = "slidegen_mcp.server:main"
+
+[tool.hatch.version]
+path = "src/slidegen_mcp/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/slidegen_mcp"]
