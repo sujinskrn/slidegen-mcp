@@ -1,5 +1,6 @@
 # slidegen-mcp
 
+![PyPI](https://img.shields.io/pypi/v/slidegen-mcp)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![OOXML](https://img.shields.io/badge/OOXML-pure%20ECMA--376-purple)
 ![MCP](https://img.shields.io/badge/MCP-catalog%20mode-green)
@@ -63,23 +64,32 @@ In default catalog mode, use `ppt_describe` to inspect any tool's parameters and
 - **Python 3.11+**
 - **[uv](https://docs.astral.sh/uv/)** (recommended)
 
-### 1. Install dependencies
+### 1. Install or run with `uvx` (recommended)
+
+No repo clone required — run directly from [PyPI](https://pypi.org/project/slidegen-mcp/):
 
 ```bash
-git clone https://github.com/sujinskrn/slidegen-mcp.git
-cd slidegen-mcp
-uv sync --extra dev
+uvx slidegen-mcp
+```
+
+Or install with `pip`:
+
+```bash
+pip install slidegen-mcp
 ```
 
 For optional extras:
 
 ```bash
 # Crisp SVG icon rasterization + PDF-to-PNG splitting
-uv sync --extra svg --extra render
+pip install "slidegen-mcp[svg,render]"
 
 # Native PowerPoint export (platform-specific, no VBA)
-uv sync --extra native-mac   # macOS only
-uv sync --extra native-win   # Windows only
+pip install "slidegen-mcp[native-mac]"   # macOS only
+pip install "slidegen-mcp[native-win]"   # Windows only
+
+# All runtime extras for the current platform
+pip install "slidegen-mcp[all]"
 ```
 
 ### 2. Configure your MCP client
@@ -90,13 +100,8 @@ uv sync --extra native-win   # Windows only
 {
   "mcpServers": {
     "slidegen": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/path/to/slidegen-mcp",
-        "run",
-        "slidegen-mcp"
-      ]
+      "command": "uvx",
+      "args": ["slidegen-mcp"]
     }
   }
 }
@@ -105,14 +110,16 @@ uv sync --extra native-win   # Windows only
 **Claude Code:**
 
 ```bash
-claude mcp add --scope user slidegen uv -- --directory /path/to/slidegen-mcp run slidegen-mcp
+claude mcp add --scope user slidegen uvx slidegen-mcp
 ```
 
 **VS Code:**
 
 ```bash
-code --add-mcp '{"name":"slidegen","command":"uv","args":["--directory","/path/to/slidegen-mcp","run","slidegen-mcp"]}'
+code --add-mcp '{"name":"slidegen","command":"uvx","args":["slidegen-mcp"]}'
 ```
+
+*(For running from a local clone instead, see [CONTRIBUTING.md](https://github.com/sujinskrn/slidegen-mcp/blob/main/CONTRIBUTING.md) and pass `["--directory", "/path/to/slidegen-mcp", "run", "slidegen-mcp"]` to `uv`.)*
 
 ### 3. Batch example (`ppt_run_steps`)
 
